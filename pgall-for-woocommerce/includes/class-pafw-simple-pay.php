@@ -68,6 +68,45 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 	}
 
 	class PAFW_Simple_Pay {
+		public static function sign_payment_context( $params ) {
+			$keys = array( 'uid', 'personal_payment', 'order_title', 'order_amount', 'product_id', 'variation_id', 'variation', 'cart_item_data', 'quantity', 'include_tax', 'need_shipping', 'enable_guest_checkout', 'order_received_url' );
+			$context = array( 'version' => 1, 'site' => home_url( '/' ), 'currency' => get_woocommerce_currency() );
+			foreach ( $keys as $key ) {
+				$context[ $key ] = $params[ $key ];
+			}
+			$payload = base64_encode( wp_json_encode( $context ) );
+			return array( 'payload' => $payload, 'signature' => hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) ) );
+		}
+		public static function verify_payment_context( $request ) {
+			$payload   = isset( $request[ '_pafw_context' ] ) ? $request[ '_pafw_context' ] : null;
+			$signature = isset( $request[ '_pafw_signature' ] ) ? $request[ '_pafw_signature' ] : null;
+			if ( ! is_string( $payload ) || ! is_string( $signature ) || ! hash_equals( hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) ), $signature ) ) {
+				throw new Exception( __( '결제 정보가 유효하지 않습니다. 페이지를 새로고침해주세요.', 'pgall-for-woocommerce' ) );
+			}
+			$context = json_decode( base64_decode( $payload, true ), true );
+			if ( ! is_array( $context ) || 1 !== $context[ 'version' ] || home_url( '/' ) !== $context[ 'site' ] || get_woocommerce_currency() !== $context[ 'currency' ] || ! isset( $request[ '_pafw_uid' ] ) || $context[ 'uid' ] !== $request[ '_pafw_uid' ] ) {
+				throw new Exception( __( '결제 정보가 유효하지 않습니다.', 'pgall-for-woocommerce' ) );
+			}
+			if ( 'no' === $context[ 'enable_guest_checkout' ] && ! is_user_logged_in() ) {
+				throw new Exception( __( '로그인 후 결제해주세요.', 'pgall-for-woocommerce' ) );
+			}
+			$context[ 'context_hash' ] = hash( 'sha256', $payload );
+			if ( empty( $context[ 'product_id' ] ) && 'yes' === $context[ 'personal_payment' ] ) {
+				foreach ( array( 'order_title', 'order_amount' ) as $key ) {
+					if ( ! isset( $request[ $key ] ) || ! is_string( $request[ $key ] ) ) {
+						throw new Exception( __( '결제 정보를 입력해주세요.', 'pgall-for-woocommerce' ) );
+					}
+					$context[ $key ] = $request[ $key ];
+				}
+			}
+			self::validate_params( $context );
+			return $context;
+		}
+		public static function validate_order_amount( $order ) {
+			if ( $order->get_meta( '_pafw_payment_context' ) && wc_format_decimal( $order->get_meta( '_pafw_expected_total' ), wc_get_price_decimals() ) !== wc_format_decimal( $order->get_total(), wc_get_price_decimals() ) ) {
+				throw new Exception( __( '주문 금액이 검증된 결제 금액과 일치하지 않습니다.', 'pgall-for-woocommerce' ) );
+			}
+		}
 
 		public static function init() {
 //			add_filter( 'pafw_get_order', array ( __CLASS__, 'get_order' ), 10, 2 );
@@ -96,9 +135,8 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 
 			return $product_info;
 		}
-
-		protected static function process_customer( $data ) {
-			if ( 'no' == pafw_get_unslash( $_REQUEST, 'need_shipping' ) ) {
+		protected static function process_customer( $data, $payment ) {
+			if ( 'no' == $payment[ 'need_shipping' ] ) {
 				add_filter( 'msaddr_process_billing', '__return_false' );
 				add_filter( 'msaddr_process_shipping', '__return_false' );
 			}
@@ -174,32 +212,36 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 
 			do_action( 'woocommerce_checkout_update_user_meta', $customer_id, $data );
 
-			if ( 'no' == pafw_get_unslash( $_REQUEST, 'need_shipping' ) ) {
+			if ( 'no' == $payment[ 'need_shipping' ] ) {
 				remove_filter( 'msaddr_process_billing', '__return_false' );
 				remove_filter( 'msaddr_process_shipping', '__return_false' );
 			}
 		}
 		public static function validate_params( $data ) {
-			if ( empty( $_REQUEST[ 'product_id' ] ) ) {
-				if ( empty( $_REQUEST[ 'order_title' ] ) ) {
+			if ( empty( $data[ 'product_id' ] ) ) {
+				if ( empty( $data[ 'order_title' ] ) ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 					throw new Exception( __( '결제 정보를 입력해주세요.', 'pgall-for-woocommerce' ) );
 				}
-				if ( empty( $_REQUEST[ 'order_amount' ] ) || ! is_numeric( $_REQUEST[ 'order_amount' ] ) || floatval( $_REQUEST[ 'order_amount' ] ) <= 0 ) {
+				if ( empty( $data[ 'order_amount' ] ) || ! is_scalar( $data[ 'order_amount' ] ) || ! is_numeric( $data[ 'order_amount' ] ) || ! is_finite( floatval( $data[ 'order_amount' ] ) ) || floatval( $data[ 'order_amount' ] ) <= 0 ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 					throw new Exception( __( '결제 금액을 입력해주세요.', 'pgall-for-woocommerce' ) );
 				}
 			}
 		}
-		public static function create_order( $data, $order ) {
+		public static function create_order( $data, $order, $payment ) {
 			try {
-				self::validate_params( $data );
+				self::validate_params( $payment );
+
+				if ( $order && $order->get_meta( '_pafw_payment_context' ) !== $payment[ 'context_hash' ] ) {
+					throw new Exception( __( '기존 주문의 결제 설정과 일치하지 않습니다.', 'pgall-for-woocommerce' ) );
+				}
 
 				if ( $order ) {
 					$order->remove_order_items();
 					$order_id = self::update_order( $data, $order );
 				} else {
-					$order_id = self::create_simple_pay_order( $data );
+					$order_id = self::create_simple_pay_order( $data, $payment );
 				}
 
 				$order = wc_get_order( $order_id );
@@ -209,30 +251,30 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 				$variation      = array();
 				$cart_item_data = array();
 
-				if ( ! empty( $_POST[ 'variation' ] ) ) {
-					parse_str( pafw_get_unslash( $_POST, 'variation' ), $variation ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				if ( ! empty( $payment[ 'variation' ] ) && is_string( $payment[ 'variation' ] ) ) {
+					parse_str( $payment[ 'variation' ], $variation ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				}
 
-				if ( ! empty( $_POST[ 'cart_item_data' ] ) ) {
-					parse_str( pafw_get_unslash( $_POST, 'cart_item_data' ), $cart_item_data ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				if ( ! empty( $payment[ 'cart_item_data' ] ) && is_string( $payment[ 'cart_item_data' ] ) ) {
+					parse_str( $payment[ 'cart_item_data' ], $cart_item_data ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				}
 
-				if ( empty( $_REQUEST[ 'product_id' ] ) ) {
-					if ( ( 'yes' == get_option( 'woocommerce_calc_taxes', 'no' ) && 'yes' == get_option( 'woocommerce_prices_include_tax' ) ) || 'yes' == pafw_get( $_REQUEST, 'include_tax', 'no' ) ) {
-						$order_total = floatval( pafw_get_unslash( $_REQUEST, 'order_amount' ) );
+				if ( empty( $payment[ 'product_id' ] ) ) {
+					if ( ( 'yes' == get_option( 'woocommerce_calc_taxes', 'no' ) && 'yes' == get_option( 'woocommerce_prices_include_tax' ) ) || 'yes' == $payment[ 'include_tax' ] ) {
+						$order_total = floatval( $payment[ 'order_amount' ] );
 
 						$tax_total = array_sum( WC_Tax::calc_inclusive_tax( $order_total, array( PAFW_Tax::get_vat_rate() ) ) );
 
 						$order_total = $order_total - $tax_total;
 					} else {
-						$order_total = floatval( pafw_get_unslash( $_REQUEST, 'order_amount' ) );
+						$order_total = floatval( $payment[ 'order_amount' ] );
 						$tax_total   = 0;
 					}
 
 					$item = new WC_Order_Item_Product();
 					$item->set_props( array(
-						'name'      => pafw_get_unslash( $_REQUEST, 'order_title' ),
-						'quantity'  => absint( pafw_get_unslash( $_REQUEST, 'quantity' ) ),
+						'name'      => $payment[ 'order_title' ],
+						'quantity'  => absint( $payment[ 'quantity' ] ),
 						'variation' => array(),
 						'subtotal'  => $order_total,
 						'total'     => $order_total,
@@ -252,14 +294,13 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 					WC()->cart->empty_cart();
 
 
-					if ( is_array( $_REQUEST[ 'product_id' ] ) ) {
-						$_REQUEST[ 'product_id' ] = pafw_get_unslash( $_REQUEST, 'product_id' );
+					if ( is_array( $payment[ 'product_id' ] ) ) {
 
-						for ( $i = 0; $i < count( $_REQUEST[ 'product_id' ] ); $i ++ ) {
-							WC()->cart->add_to_cart( ( $_REQUEST[ 'product_id' ][ $i ] ), absint( wp_unslash( $_REQUEST[ 'quantity' ][ $i ] ) ), wc_clean( $_REQUEST[ 'variation_id' ][ $i ] ), wc_clean( $_REQUEST[ 'variation' ][ $i ] ), wc_clean( $_REQUEST[ 'cart_item_data' ][ $i ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+						for ( $i = 0; $i < count( $payment[ 'product_id' ] ); $i ++ ) {
+							WC()->cart->add_to_cart( ( $payment[ 'product_id' ][ $i ] ), absint( $payment[ 'quantity' ][ $i ] ), wc_clean( $payment[ 'variation_id' ][ $i ] ), wc_clean( $payment[ 'variation' ][ $i ] ), wc_clean( $payment[ 'cart_item_data' ][ $i ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 						}
 					} else {
-						WC()->cart->add_to_cart( pafw_get_unslash( $_REQUEST, 'product_id' ), absint( pafw_get_unslash( $_REQUEST, 'quantity' ) ), pafw_get_unslash( $_REQUEST, 'variation_id' ), pafw_get_unslash( $_REQUEST, 'variation' ), pafw_get_unslash( $_REQUEST, 'cart_item_data' ) );
+						WC()->cart->add_to_cart( $payment[ 'product_id' ], absint( $payment[ 'quantity' ] ), $payment[ 'variation_id' ], $variation, $cart_item_data );
 					}
 
 					$order->set_shipping_total( WC()->cart->get_shipping_total() );
@@ -276,6 +317,9 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 
 					$order->save();
 				}
+				$order->update_meta_data( '_pafw_payment_context', $payment[ 'context_hash' ] );
+				$order->update_meta_data( '_pafw_expected_total', $order->get_total() );
+				$order->save();
 			} catch ( Exception $e ) {
 				throw $e;
 			}
@@ -320,16 +364,20 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 			}
 		}
 		public static function get_order_for_simple_payment( $uid = null ) {
+			$payment = self::verify_payment_context( wp_unslash( $_POST ) );
+			$uid     = $payment[ 'uid' ];
+
 			wc_maybe_define_constant( 'WOOCOMMERCE_CHECKOUT', true );
+			WC()->session->set_customer_session_cookie( true );
 			$params = WC()->checkout()->get_posted_data();
 
 			if ( apply_filters( 'pafw_simple_pay_validate_post_data', true ) ) {
 				self::validate_post_data( $params );
 			}
-			self::process_customer( $params );
+			self::process_customer( $params, $payment );
 			$order = PAFW_Simple_Pay::get_order_awaiting_payment( $uid );
 
-			$order = self::create_order( $params, $order );
+			$order = self::create_order( $params, $order, $payment );
 
 			do_action( 'woocommerce_checkout_order_processed', $order->get_id(), $params, $order );
 
@@ -362,10 +410,13 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 
 			return $order;
 		}
+		public static function checkout_order_key( $uid ) {
+			return 'wc_order_' . hash_hmac( 'sha256', wp_json_encode( array( $uid, WC()->session->get_customer_id() ) ), wp_salt( 'auth' ) );
+		}
 		public static function get_order_awaiting_payment( $uid ) {
 			$orders = wc_get_orders( array(
 				'status'    => array( 'wc-pending', 'wc-failed' ),
-				'order_key' => $uid
+				'order_key' => self::checkout_order_key( $uid )
 			) );
 
 			if ( ! empty( $orders ) ) {
@@ -374,8 +425,7 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 
 			return false;
 		}
-
-		public static function create_simple_pay_order( $data ) {
+		public static function create_simple_pay_order( $data, $payment ) {
 			try {
 				$order = new WC_Order();
 
@@ -407,11 +457,11 @@ if ( ! class_exists( 'PAFW_Simple_Pay' ) ) :
 				$order->update_meta_data( '_simple_pay', 'yes' );
 				$order->update_meta_data( '_simple_pay_redirect_url', pafw_get_unslash( $_SERVER, 'HTTP_REFERER' ) );
 
-				if ( isset( $_REQUEST[ 'order_received_url' ] ) ) {
-					$order->update_meta_data( '_simple_pay_order_received_url', esc_url_raw( wp_unslash( $_REQUEST[ 'order_received_url' ] ) ) );
+				if ( ! empty( $payment[ 'order_received_url' ] ) ) {
+					$order->update_meta_data( '_simple_pay_order_received_url', esc_url_raw( $payment[ 'order_received_url' ] ) );
 				}
 
-				$order->set_order_key( pafw_get_unslash( $_REQUEST, '_pafw_uid' ) );
+				$order->set_order_key( self::checkout_order_key( $payment[ 'uid' ] ) );
 				$order_id = $order->save();
 
 				return $order_id;

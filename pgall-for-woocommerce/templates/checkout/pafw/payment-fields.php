@@ -1,9 +1,12 @@
 <?php
 // phpcs:disable WordPress.DateTime.RestrictedFunctions.date_date, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+$payment_context = PAFW_Simple_Pay::sign_payment_context( $params );
 $is_personal_payment = 'yes' == $params['personal_payment'];
 ?>
 
 <div class='pafw-billing-fields'>
+    <input type="hidden" name="_pafw_context" value="<?php echo esc_attr( $payment_context['payload'] ); ?>">
+    <input type="hidden" name="_pafw_signature" value="<?php echo esc_attr( $payment_context['signature'] ); ?>">
     <input type="hidden" name="_pafw_uid" value="<?php echo esc_attr( $params['uid'] ); ?>">
     <input type="hidden" name="need_shipping" value="<?php echo esc_attr( $params['need_shipping'] ); ?>">
     <input type="hidden" name="include_tax" value="<?php echo esc_attr( $params['include_tax'] ); ?>">

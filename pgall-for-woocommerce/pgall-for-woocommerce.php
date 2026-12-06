@@ -5,7 +5,7 @@
 Plugin Name: 워드프레스 결제 심플페이 - 우커머스 결제 플러그인
 Plugin URI: 
 Description: 코드엠샵에서 개발, 운영되는 우커머스 전용 결제 통합 시스템 입니다.
-Version: 5.6.3
+Version: 5.7.3
 Author: CodeMShop
 Author URI: www.codemshop.com
 License: GPLv2 or later
@@ -29,7 +29,7 @@ if ( ! class_exists( 'PGALL_For_WooCommerce' ) ) {
 
 		private static $_instance = null;
 		protected $slug;
-		protected $version = '5.6.3';
+		protected $version = '5.7.3';
 		protected $plugin_url;
 		protected $plugin_path;
 		public function __construct() {
@@ -54,6 +54,7 @@ if ( ! class_exists( 'PGALL_For_WooCommerce' ) ) {
 			require_once( 'includes/class-pafw-emails.php' );
 			require_once( 'includes/class-pafw-renewal-failed-notification.php' );
 			require_once( 'includes/class-pafw-token.php' );
+			require_once( PAFW_PLUGIN_DIR . '/src/bootstrap.php' );
 
 			add_action( 'woocommerce_init', array( $this, 'woocommerce_init' ) );
 			add_action( 'before_woocommerce_init', array( $this, 'declare_woocommerce_compatibility' ) );

@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the  package.
 msgid ""
 msgstr ""
-"Project-Id-Version: pgall-for-woocommerce 5.6.3\n"
+"Project-Id-Version: pgall-for-woocommerce 5.7.3\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/pgall-for-woocommerce\n"
-"POT-Creation-Date: 2026-11-19 07:52:42+00:00\n"
+"POT-Creation-Date: 2026-12-01 03:13:24+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -65,6 +65,8 @@ msgstr ""
 #: templates/emails/cash-receipt-details.php:24
 #: templates/order/cash-receipt-details.php:26
 #: templates/order/show-payment-details.php:84
+#: templates/subscription/my-subscription.php:19
+#: templates/subscription/my-subscription.php:120
 msgid "상태"
 msgstr ""
 
@@ -253,6 +255,7 @@ msgstr ""
 #: includes/admin/settings/tosspayments/class-pafw-settings-tosspayments-basic.php:20
 #: includes/admin/views/html-sales-by-payment-gateway.php:12
 #: templates/order/show-payment-details.php:34
+#: templates/subscription/my-subscription.php:33
 msgid "결제수단"
 msgstr ""
 
@@ -272,7 +275,7 @@ msgstr ""
 #: includes/admin/class-pafw-admin-payment-method-control-settings.php:147
 #: includes/admin/class-pafw-admin-review-settings.php:27
 #: includes/admin/class-pafw-admin-review-settings.php:134
-#: includes/admin/class-pafw-admin-settings.php:707
+#: includes/admin/class-pafw-admin-settings.php:870
 msgid "기본 설정"
 msgstr ""
 
@@ -400,15 +403,15 @@ msgid ""
 "target=\"_blank\">우커머스 상품평 기능</a>을 활성화하신 후 이용하실 수 있습니다.</p>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:85
+#: includes/admin/class-pafw-admin-settings.php:90
 msgid "결제대행사"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:89
+#: includes/admin/class-pafw-admin-settings.php:94
 msgid "결제 대행사 선택"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:94
+#: includes/admin/class-pafw-admin-settings.php:99
 #: includes/gateways/inicis/class-wc-gateway-inicis.php:26
 #: includes/gateways/inicis/class-wc-gateway-inicis.php:27
 #: includes/gateways/pafw/class-wc-gateway-pafw-inicis.php:17
@@ -416,11 +419,11 @@ msgstr ""
 msgid "KG 이니시스"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:98
+#: includes/admin/class-pafw-admin-settings.php:103
 msgid "<div class=\"desc2\">이니시스 결제 시스템을 이용합니다. (정기결제, 예약결제 지원)</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:108
+#: includes/admin/class-pafw-admin-settings.php:113
 #: includes/gateways/lguplus/class-wc-gateway-lguplus.php:20
 #: includes/gateways/lguplus/class-wc-gateway-lguplus.php:21
 #: includes/gateways/pafw/class-wc-gateway-pafw-tosspayments.php:17
@@ -430,11 +433,11 @@ msgstr ""
 msgid "토스페이먼츠"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:112
+#: includes/admin/class-pafw-admin-settings.php:117
 msgid "<div class=\"desc2\">토스페이먼츠 결제 시스템을 이용합니다. (정기결제, 예약결제, 해외결제 지원)</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:122
+#: includes/admin/class-pafw-admin-settings.php:127
 #: includes/gateways/nicepay/class-wc-gateway-nicepay.php:22
 #: includes/gateways/nicepay/class-wc-gateway-nicepay.php:23
 #: includes/gateways/pafw/class-wc-gateway-pafw-nicepay.php:17
@@ -442,11 +445,11 @@ msgstr ""
 msgid "나이스페이"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:126
+#: includes/admin/class-pafw-admin-settings.php:131
 msgid "<div class=\"desc2\">나이스페이 결제 시스템을 이용합니다. (정기결제, 예약결제 지원)</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:136
+#: includes/admin/class-pafw-admin-settings.php:141
 #: includes/admin/settings/inicis/class-pafw-settings-inicis-kakaopay.php:21
 #: includes/admin/settings/kcp/class-pafw-settings-kcp-kakaopay.php:22
 #: includes/admin/settings/nicepay/class-pafw-settings-nicepay-kakaopay.php:22
@@ -466,11 +469,11 @@ msgstr ""
 msgid "카카오페이"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:140
+#: includes/admin/class-pafw-admin-settings.php:145
 msgid "<div class=\"desc2\">카카오페이 결제 시스템을 이용합니다. (간편결제, 정기결제, 예약결제 지원)</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:150
+#: includes/admin/class-pafw-admin-settings.php:155
 #: includes/gateways/kcp/class-wc-gateway-kcp.php:25
 #: includes/gateways/kcp/class-wc-gateway-kcp.php:26
 #: includes/gateways/pafw/class-wc-gateway-pafw-kcp.php:17
@@ -478,11 +481,11 @@ msgstr ""
 msgid "NHN KCP"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:154
+#: includes/admin/class-pafw-admin-settings.php:159
 msgid "<div class=\"desc2\">KCP 결제 시스템을 이용합니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:164
+#: includes/admin/class-pafw-admin-settings.php:169
 #: includes/gateways/pafw/class-wc-gateway-pafw-settlebank.php:17
 #: includes/gateways/pafw/class-wc-gateway-pafw-settlebank.php:18
 #: includes/gateways/settlebank/class-wc-gateway-settlebank.php:21
@@ -490,19 +493,19 @@ msgstr ""
 msgid "헥토파이낸셜"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:168
+#: includes/admin/class-pafw-admin-settings.php:173
 msgid "<div class=\"desc2\">헥토파이낸셜 결제 시스템을 이용합니다. (정기결제, 예약결제 지원)</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:178
+#: includes/admin/class-pafw-admin-settings.php:183
 msgid "헥토파이낸셜 내통장결제"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:182
+#: includes/admin/class-pafw-admin-settings.php:187
 msgid "<div class=\"desc2\">헥토파이낸셜 내통장결제 시스템을 이용합니다. (정기결제, 예약결제 지원)</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:192
+#: includes/admin/class-pafw-admin-settings.php:197
 #: includes/gateways/pafw/class-wc-gateway-pafw-settlevbank.php:17
 #: includes/gateways/pafw/class-wc-gateway-pafw-settlevbank.php:18
 #: includes/gateways/settlevbank/class-wc-gateway-settlevbank.php:21
@@ -510,216 +513,345 @@ msgstr ""
 msgid "헥토파이낸셜 010가상계좌"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:196
+#: includes/admin/class-pafw-admin-settings.php:201
 msgid "<div class=\"desc2\">헥토파이낸셜 010가상계좌 결제 시스템을 이용합니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:206
+#: includes/admin/class-pafw-admin-settings.php:211
 #: includes/gateways/payco/class-wc-gateway-payco.php:30
 #: includes/gateways/payco/class-wc-gateway-payco.php:31
 msgid "NHN 페이코"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:210
+#: includes/admin/class-pafw-admin-settings.php:215
 msgid "<div class=\"desc2\">페이코 결제 시스템을 이용합니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:224
+#: includes/admin/class-pafw-admin-settings.php:229
 msgid "결제 대행사 선택 ( 구버전 )"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:228
+#: includes/admin/class-pafw-admin-settings.php:233
 #: includes/gateways/pafw/class-wc-gateway-pafw-lguplus.php:17
 #: includes/gateways/pafw/class-wc-gateway-pafw-lguplus.php:18
 msgid "토스페이먼츠 (구. LG유플러스)"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:232
+#: includes/admin/class-pafw-admin-settings.php:237
 msgid ""
 "<div class=\"desc2\">토스페이먼츠 (구. LG유플러스) 결제 시스템을 이용 합니다. (정기결제, 예약결제 지원) - "
 "2023년 8월 1일 이전 가입자</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:250
+#: includes/admin/class-pafw-admin-settings.php:255
 msgid "고급"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:254
+#: includes/admin/class-pafw-admin-settings.php:259
 msgid "결제폼 설정"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:259
+#: includes/admin/class-pafw-admin-settings.php:264
 msgid "체크아웃 폼 셀렉터"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:260
+#: includes/admin/class-pafw-admin-settings.php:265
 msgid ""
 "<div class=\"desc2\">체크아웃 페이지의 폼 셀렉터를 지정합니다. 기본값은 "
 "<code>form.checkout</code> 입니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:267
+#: includes/admin/class-pafw-admin-settings.php:272
 msgid "내계정 - 주문하기 폼 셀렉터"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:268
+#: includes/admin/class-pafw-admin-settings.php:273
 msgid ""
 "<div class=\"desc2\">내계정 - 주문하기 페이지의 폼 셀렉터를 지정합니다. 기본값은 "
 "<code>form#order_review</code> 입니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:276
+#: includes/admin/class-pafw-admin-settings.php:281
 msgid "구매자 주문처리 가능 상태 설정"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:280
+#: includes/admin/class-pafw-admin-settings.php:285
 #: templates/order/show-payment-details.php:62
 #: templates/order/survey-form.php:35
 msgid "주문취소"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:291
+#: includes/admin/class-pafw-admin-settings.php:296
 msgid "구매자가 내계정 페이지의 주문 목록 화면에서 주문을 취소할 수 있는 주문 상태를 지정합니다."
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:297
+#: includes/admin/class-pafw-admin-settings.php:302
 msgid "에스크로 구매 확인 및 거절"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:311
+#: includes/admin/class-pafw-admin-settings.php:316
 msgid "구매자가 내계정 페이지의 주문 상세 화면에서 에스크로 결제건에 대한 구매 확인 및 거절 처리를 할 수 있는 주문 상태를 지정합니다."
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:317
+#: includes/admin/class-pafw-admin-settings.php:322
 msgid "비회원 주문취소"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:321
+#: includes/admin/class-pafw-admin-settings.php:326
 msgid "<div class=\"desc2\">비회원이 주문상세 페이지에서 주문을 취소할 수 있도록 \"결제취소\" 버튼을 표시합니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:327
+#: includes/admin/class-pafw-admin-settings.php:332
 msgid "재고관리"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:331
+#: includes/admin/class-pafw-admin-settings.php:336
 msgid "무통장입금 재고관리"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:335
+#: includes/admin/class-pafw-admin-settings.php:340
 msgid ""
 "<div class=\"desc2\">무통장입금 ( BACS, 가상계좌 ) 결제건에 대한 재고관리 기능을 사용합니다.<br>지정된 "
 "시간내에 입금되지 않은 결제건은 자동 취소처리되며, 재고관리가 활성화 된 경우, 상품의 재고가 다시 복원됩니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:339
+#: includes/admin/class-pafw-admin-settings.php:344
 msgid "무통장입금 대기시간"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:344
+#: includes/admin/class-pafw-admin-settings.php:349
 msgid "결제 후"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:345
-#: includes/admin/class-pafw-admin-settings.php:694
+#: includes/admin/class-pafw-admin-settings.php:350
+#: includes/admin/class-pafw-admin-settings.php:483
+#: includes/admin/class-pafw-admin-settings.php:857
 msgid "일"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:352
+#: includes/admin/class-pafw-admin-settings.php:357
 msgid "스크립트 설정"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:356
+#: includes/admin/class-pafw-admin-settings.php:361
 msgid "스크립트 Footer 사용"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:357
+#: includes/admin/class-pafw-admin-settings.php:362
 msgid "<div class=\"desc2\">스크립트를 Footer에 출력합니다. 결제시 문제가 있는 경우에만 사용하세요.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:365
+#: includes/admin/class-pafw-admin-settings.php:370
 msgid "우커머스 설정"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:369
+#: includes/admin/class-pafw-admin-settings.php:374
 msgid "우커머스 블록 사용"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:370
+#: includes/admin/class-pafw-admin-settings.php:375
 msgid "<div class=\"desc2\">우커머스 체크아웃 블록 위젯을 사용합니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:384
+#: includes/admin/class-pafw-admin-settings.php:389
 msgid "정기결제 설정"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:388
+#: includes/admin/class-pafw-admin-settings.php:393
 msgid "결제일자 관리"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:393
+#: includes/admin/class-pafw-admin-settings.php:398
 msgid "다음 결제일자 변경 허용"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:394
+#: includes/admin/class-pafw-admin-settings.php:399
 msgid "<div class=\"desc2\">고객은 내계정 - 정기결제권 상세화면에서 다음 결제 예정일을 변경할 수 있습니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:401
+#: includes/admin/class-pafw-admin-settings.php:406
 msgid "갱신결제 시간 조정"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:402
+#: includes/admin/class-pafw-admin-settings.php:407
 msgid ""
 "<div class=\"desc2\">다음 갱신 결제 시간을 지정된 시간으로 변경합니다.<br>예시> 구매자가 오후 10시에 결제를 "
 "했더라도, 다음 갱신결제는 업무시간 (09:00~18:00) 에 진행되도록 설정 할 수 있습니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:408
+#: includes/admin/class-pafw-admin-settings.php:413
 msgid "갱신결제 시작 시간"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:416
+#: includes/admin/class-pafw-admin-settings.php:421
 msgid "갱신결제 끝 시간"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:433
-msgid "갱신결제 실패 알림"
+#: includes/admin/class-pafw-admin-settings.php:437
+msgid "구독"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:438
-msgid "갱신결제 실패 알림 활성화"
+#: includes/admin/class-pafw-admin-settings.php:449
+msgid "구독 기능"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:442
-msgid "<div class='desc2'>갱신 결제가 실패하게 되면 해당 사용자에게 카드를 재등록 할 수 있도록 알림을 발송합니다.</div>"
+#: includes/admin/class-pafw-admin-settings.php:454
+msgid "구독 기능 사용"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:446
+#: includes/admin/class-pafw-admin-settings.php:457
+msgid ""
+"<div class=\"desc2\">구독 상품 판매와 자동 갱신 결제, 구독관리와 구독 대시보드 메뉴를 사용합니다. 끄면 구독 기능이 "
+"로드되지 않고 예약된 구독 작업(갱신 예약, 사전알림, 통계)이 모두 삭제됩니다. 다시 켜면 갱신 예약은 자동으로 다시 "
+"만들어집니다.</div>"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:466
+msgid "갱신결제"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:471
+msgid "결제 실패 후 재시도 간격(일)"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:474
+msgid ""
+"<div class=\"desc2\">쉼표로 구분하며 최대 5개입니다. 예: 1, 3, 5 → 실패 1일, 3일, 5일 뒤에 다시 "
+"시도합니다.</div>"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:478
+msgid "유예 기간"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:484
+msgid "<div class=\"desc2\">재시도가 모두 실패한 뒤 이 기간이 지나면 구독이 만료됩니다. (0~30일)</div>"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:488
+msgid "재시도로 성공했을 때 다음 결제일"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:493
+msgid "원래 결제일 유지 (권장)"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:494
+msgid "성공한 날부터 새로 시작"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:504
+msgid "데이터 삭제"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:509
+msgid "삭제 시 구독 데이터 제거"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:512
+msgid ""
+"<div class=\"desc2\">플러그인을 삭제할 때 구독, 변경 이력, 통계 테이블과 구독 설정도 함께 삭제합니다. 기본은 "
+"꺼짐(보존)이며, 켜 두고 삭제하면 복구할 수 없습니다. 주문과 고객 계정은 지워지지 않습니다.</div>"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:522
+#: includes/admin/class-pafw-admin-settings.php:537
+msgid "갱신결제 사전알림"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:528
+msgid ""
+"갱신결제 사전알림(문자/알림톡) 기능을 이용하시려면 <a "
+"href=\"https://www.codemshop.com/shop/sms_out/\" target=\"_blank\">엠샵 문자 "
+"알림톡 플러그인</a>이 필요합니다."
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:542
+msgid "갱신결제 사전알림 사용"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:545
+msgid ""
+"<div class=\"desc2\">다음 갱신결제일 전에 구독 고객에게 문자 또는 알림톡으로 안내합니다. 켜면 활성 구독 전체에 "
+"예약되고 실제로 발송됩니다.</div>"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:550
+msgid "발송 시점"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:555
+msgid "결제일"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:556
+msgid "일 전"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:557
+msgid ""
+"<div class=\"desc2\">다음 갱신결제일 며칠 전에 알림을 발송할지 지정합니다. 문자 플러그인의 발송금지 시간에 걸리면 "
+"예약발송으로 처리됩니다.</div>"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:562
+#: includes/admin/class-pafw-admin-settings.php:609
 msgid "발송 수단"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:461
+#: includes/admin/class-pafw-admin-settings.php:567
+msgid "문자 (LMS)"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:568
+msgid "알림톡"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:574
+msgid "문자(LMS) 템플릿"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:582
+msgid "알림톡 템플릿"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:583
+msgid "템플릿을 선택해주세요."
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:596
+msgid "갱신결제 실패 알림"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:601
+msgid "갱신결제 실패 알림 활성화"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:605
+msgid "<div class='desc2'>갱신 결제가 실패하게 되면 해당 사용자에게 카드를 재등록 할 수 있도록 알림을 발송합니다.</div>"
+msgstr ""
+
+#: includes/admin/class-pafw-admin-settings.php:624
 msgid "등록 유효 기간"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:462
+#: includes/admin/class-pafw-admin-settings.php:625
 msgid "갱신 실패 후"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:463
+#: includes/admin/class-pafw-admin-settings.php:626
 msgid "일 까지"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:465
+#: includes/admin/class-pafw-admin-settings.php:628
 msgid "<div class='desc2'>갱신 실패 후 지정된 기간이 지나면 결제수단 링크를 이용할 수 없게 됩니다. </div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:469
+#: includes/admin/class-pafw-admin-settings.php:632
 msgid "갱신결제 실패알림 문자 템플릿"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:473
+#: includes/admin/class-pafw-admin-settings.php:636
 msgid ""
 "[{쇼핑몰명}]\r\n"
 "\r\n"
@@ -734,21 +866,21 @@ msgid ""
 "※ 기타 문의사항은 고객센터로 문의해주시길 바랍니다. 감사합니다."
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:475
+#: includes/admin/class-pafw-admin-settings.php:638
 msgid ""
 "<div class='desc2'>고객이 {카드등록링크}를 통해 접속한 후, 동일한 결제수단을 재등록하면 자동으로 결제가 "
 "진행됩니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:480
+#: includes/admin/class-pafw-admin-settings.php:643
 msgid "갱신결제 실패알림 알림톡 템플릿"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:481
+#: includes/admin/class-pafw-admin-settings.php:644
 msgid "갱신결제 실패알림 템플릿을 선택해주세요."
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:515
+#: includes/admin/class-pafw-admin-settings.php:678
 #: includes/admin/class-pafw-admin.php:31
 #: includes/admin/meta-boxes/class-pafw-meta-box-cash-receipt.php:17
 #: templates/emails/cash-receipt-details.php:16
@@ -757,11 +889,11 @@ msgstr ""
 msgid "현금영수증"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:519
+#: includes/admin/class-pafw-admin-settings.php:682
 msgid "무통장입금 현금영수증"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:527
+#: includes/admin/class-pafw-admin-settings.php:690
 msgid ""
 "현금영수증 자동 발급 기능은 <span style=\"color: #2185d0\">KG 이니시스</span>, <span "
 "style=\"color: #2185d0\">KCP</span>, <span style=\"color: "
@@ -769,126 +901,126 @@ msgid ""
 "사용하는 경우에만 이용할 수 있습니다."
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:531
+#: includes/admin/class-pafw-admin-settings.php:694
 msgid "현금영수증 발급 사용"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:536
+#: includes/admin/class-pafw-admin-settings.php:699
 msgid "<div class=\"desc2\">무통장입금 결제 시, 현금영수증 자동발급 기능을 사용합니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:540
+#: includes/admin/class-pafw-admin-settings.php:703
 msgid "현금영수증 항상 발급"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:545
+#: includes/admin/class-pafw-admin-settings.php:708
 msgid "<div class=\"desc2\">무통장입금 결제 시, 현금영수증 발급을 위한 정보를 필수로 입력해야 합니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:549
+#: includes/admin/class-pafw-admin-settings.php:712
 msgid "최소 결제금액"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:554
+#: includes/admin/class-pafw-admin-settings.php:717
 msgid ""
 "<div class=\"desc2\">결제 금액이 최소 결제금액 미만인 경우에는 고객이 현금영수증 발급 여부를 선택할 수 "
 "있습니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:561
+#: includes/admin/class-pafw-admin-settings.php:724
 msgid "현금영수증 발행정보"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:565
+#: includes/admin/class-pafw-admin-settings.php:728
 msgid "상호"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:572
+#: includes/admin/class-pafw-admin-settings.php:735
 msgid "사업자 번호"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:579
+#: includes/admin/class-pafw-admin-settings.php:742
 #: includes/admin/settings/inicis/class-pafw-settings-inicis-stdescrow-bank.php:76
 #: includes/gateways/bacs/class-wc-gateway-pafw-bacs.php:34
 msgid "전화번호"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:586
+#: includes/admin/class-pafw-admin-settings.php:749
 msgid "대표자"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:593
+#: includes/admin/class-pafw-admin-settings.php:756
 msgid "주소"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:602
+#: includes/admin/class-pafw-admin-settings.php:765
 #: includes/admin/class-pafw-admin.php:27
 msgid "주문상태 설정"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:607
+#: includes/admin/class-pafw-admin-settings.php:770
 msgid "현금영수증 발급 "
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:622
+#: includes/admin/class-pafw-admin-settings.php:785
 msgid "현금영수증 발급 취소 "
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:641
+#: includes/admin/class-pafw-admin-settings.php:804
 #: templates/order/exchange-return.php:8
 msgid "교환/반품"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:645
+#: includes/admin/class-pafw-admin-settings.php:808
 #: includes/class-pafw-endpoint.php:20
 msgid "교환 및 반품"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:649
+#: includes/admin/class-pafw-admin-settings.php:812
 msgid "교환 지원"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:653
+#: includes/admin/class-pafw-admin-settings.php:816
 msgid "<div class=\"desc2\">고객이 구매한 상품에 대해 교환을 요청할 수 있습니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:657
+#: includes/admin/class-pafw-admin-settings.php:820
 msgid "반품 지원"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:661
+#: includes/admin/class-pafw-admin-settings.php:824
 msgid "<div class=\"desc2\">고객이 구매한 상품에 대해 반품을 요청할 수 있습니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:665
+#: includes/admin/class-pafw-admin-settings.php:828
 msgid "가상상품 제외"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:669
+#: includes/admin/class-pafw-admin-settings.php:832
 msgid "<div class=\"desc2\">가상상품은 교환 및 반품을 신청할 수 없습니다.</div>"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:673
+#: includes/admin/class-pafw-admin-settings.php:836
 msgid "교환/반품 가능 주문상태"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:688
+#: includes/admin/class-pafw-admin-settings.php:851
 msgid "교환/반품 허용 기간"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:693
+#: includes/admin/class-pafw-admin-settings.php:856
 msgid "배송완료 또는 주문처리완료 후"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:715
+#: includes/admin/class-pafw-admin-settings.php:878
 msgid "워드프레스 결제 심플페이 플러그인  이용약관"
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:731
+#: includes/admin/class-pafw-admin-settings.php:894
 msgid "이용 약관에 동의합니다."
 msgstr ""
 
-#: includes/admin/class-pafw-admin-settings.php:820
+#: includes/admin/class-pafw-admin-settings.php:983
 msgid "워드프레스 결제 심플페이 플러그인은 약관 동의 후 이용이 가능합니다."
 msgstr ""
 
@@ -3297,7 +3429,7 @@ msgstr ""
 msgid "현금영수증 발행을 지원하는 결제대행사가 없습니다."
 msgstr ""
 
-#: includes/class-pafw-ajax.php:743 includes/class-pafw-payment-gateway.php:905
+#: includes/class-pafw-ajax.php:743 includes/class-pafw-payment-gateway.php:909
 msgid "현금영수증이 발행되었습니다."
 msgstr ""
 
@@ -3359,9 +3491,9 @@ msgstr ""
 msgid "Invalid order ID."
 msgstr ""
 
-#: includes/class-pafw-gateway.php:204 includes/class-pafw-gateway.php:227
-#: includes/class-pafw-gateway.php:349 includes/class-pafw-gateway.php:376
-#: includes/class-pafw-gateway.php:423 includes/class-pafw-gateway.php:755
+#: includes/class-pafw-gateway.php:205 includes/class-pafw-gateway.php:228
+#: includes/class-pafw-gateway.php:358 includes/class-pafw-gateway.php:385
+#: includes/class-pafw-gateway.php:432 includes/class-pafw-gateway.php:764
 #: includes/gateways/kcp/class-wc-gateway-kcp-vbank.php:136
 #: includes/gateways/payco/class-wc-gateway-payco.php:207
 #. translators: 1: error code, 2: error message
@@ -3370,38 +3502,42 @@ msgstr ""
 msgid "[PAFW-ERR-%1$s] %2$s"
 msgstr ""
 
-#: includes/class-pafw-gateway.php:344
+#: includes/class-pafw-gateway.php:271
+msgid "이미 처리된 결제입니다."
+msgstr ""
+
+#: includes/class-pafw-gateway.php:353
 msgid "판매자님께서 고객님의 에스크로 결제 주문을 배송 등록 또는 수정 처리하였습니다."
 msgstr ""
 
-#: includes/class-pafw-gateway.php:363 includes/class-pafw-gateway.php:373
+#: includes/class-pafw-gateway.php:372 includes/class-pafw-gateway.php:382
 #. translators: %s: order id
 msgid "관리자의 요청으로 주문건의 가상계좌 환불처리가 완료되었습니다."
 msgstr ""
 
-#: includes/class-pafw-gateway.php:409
+#: includes/class-pafw-gateway.php:418
 #. translators: 1: order id, 2: result code, 3: decided date, 4: decided time
 msgid ""
 "고객님께서 에스크로 구매확인을 <font color=blue><strong>확정</strong></font>하였습니다. 거래번호 : "
 "%1$s, 결과코드 : %2$s, 처리날짜 : %3$s, 처리시각 : %4$s"
 msgstr ""
 
-#: includes/class-pafw-gateway.php:415
+#: includes/class-pafw-gateway.php:424
 #. translators: 1: order id, 2: result code, 3: decided date, 4: decided time
 msgid ""
 "고객님께서 에스크로 구매확인을 <font color=red><strong>거절</strong></font>하였습니다. 거래번호 : "
 "%1$s, 결과코드 : %2$s, 처리날짜 : %3$s, 처리시각 : %4$s"
 msgstr ""
 
-#: includes/class-pafw-gateway.php:536
+#: includes/class-pafw-gateway.php:545
 msgid "[PAFW-ERR-5001] 빌키 정보가 없습니다."
 msgstr ""
 
-#: includes/class-pafw-gateway.php:616
+#: includes/class-pafw-gateway.php:625
 msgid "추가과금취소"
 msgstr ""
 
-#: includes/class-pafw-gateway.php:668 includes/class-pafw-gateway.php:699
+#: includes/class-pafw-gateway.php:677 includes/class-pafw-gateway.php:708
 msgid "관리자 환불"
 msgstr ""
 
@@ -3436,7 +3572,7 @@ msgstr ""
 
 #: includes/class-pafw-payment-gateway.php:182
 #: includes/class-pafw-payment-gateway.php:714
-#: includes/class-pafw-payment-gateway.php:827
+#: includes/class-pafw-payment-gateway.php:831
 msgid "주문 관리 권한이 없습니다."
 msgstr ""
 
@@ -3525,7 +3661,7 @@ msgid "[무통장입금 자동취소] 지불되지 않은 주문이 취소 처�
 msgstr ""
 
 #: includes/class-pafw-payment-gateway.php:575
-#: includes/class-pafw-payment-gateway.php:800
+#: includes/class-pafw-payment-gateway.php:804
 msgid "[PAFW-ERR-%s] %s"
 msgstr ""
 
@@ -3557,24 +3693,24 @@ msgstr ""
 msgid "사용가능한 결제 방법이 없습니다. 내계정 - 결제방법 페이지에서 결제수단을 등록해주세요."
 msgstr ""
 
-#: includes/class-pafw-payment-gateway.php:863
+#: includes/class-pafw-payment-gateway.php:867
 msgid "필수 파라미터가 누락되었습니다."
 msgstr ""
 
-#: includes/class-pafw-payment-gateway.php:872
+#: includes/class-pafw-payment-gateway.php:876
 #: includes/gateways/payco/class-wc-gateway-payco.php:226
 msgid "배송등록이 처리되었습니다."
 msgstr ""
 
-#: includes/class-pafw-payment-gateway.php:880
+#: includes/class-pafw-payment-gateway.php:884
 msgid "현금영수증 발행에 필요한 정보가 없습니다."
 msgstr ""
 
-#: includes/class-pafw-payment-gateway.php:924
+#: includes/class-pafw-payment-gateway.php:928
 msgid "현금영수증 발행취소"
 msgstr ""
 
-#: includes/class-pafw-payment-gateway.php:944
+#: includes/class-pafw-payment-gateway.php:948
 msgid "현금영수증이 발급이 취소되었습니다."
 msgstr ""
 
@@ -3696,33 +3832,53 @@ msgstr ""
 msgid "구매하기"
 msgstr ""
 
-#: includes/class-pafw-simple-pay.php:186
+#: includes/class-pafw-simple-pay.php:84
+msgid "결제 정보가 유효하지 않습니다. 페이지를 새로고침해주세요."
+msgstr ""
+
+#: includes/class-pafw-simple-pay.php:88
+msgid "결제 정보가 유효하지 않습니다."
+msgstr ""
+
+#: includes/class-pafw-simple-pay.php:91
+msgid "로그인 후 결제해주세요."
+msgstr ""
+
+#: includes/class-pafw-simple-pay.php:97 includes/class-pafw-simple-pay.php:224
 msgid "결제 정보를 입력해주세요."
 msgstr ""
 
-#: includes/class-pafw-simple-pay.php:190
+#: includes/class-pafw-simple-pay.php:107
+msgid "주문 금액이 검증된 결제 금액과 일치하지 않습니다."
+msgstr ""
+
+#: includes/class-pafw-simple-pay.php:228
 msgid "결제 금액을 입력해주세요."
 msgstr ""
 
-#: includes/class-pafw-simple-pay.php:312
+#: includes/class-pafw-simple-pay.php:237
+msgid "기존 주문의 결제 설정과 일치하지 않습니다."
+msgstr ""
+
+#: includes/class-pafw-simple-pay.php:356
 #. translators: %s: label of input field
 msgid "%s을(를) 입력해주세요."
 msgstr ""
 
-#: includes/class-pafw-simple-pay.php:338
+#: includes/class-pafw-simple-pay.php:386
 msgid "고객정보를 입력해주세요. 구매자 이름은 필수입니다."
 msgstr ""
 
-#: includes/class-pafw-simple-pay.php:343
+#: includes/class-pafw-simple-pay.php:391
 msgid "고객정보를 입력해주세요. 구매자 이메일은 필수입니다."
 msgstr ""
 
-#: includes/class-pafw-simple-pay.php:348
+#: includes/class-pafw-simple-pay.php:396
 msgid "고객정보를 입력해주세요. 구매자 전화번호는 필수입니다."
 msgstr ""
 
-#: includes/class-pafw-simple-pay.php:354
-#: includes/class-pafw-simple-pay.php:359
+#: includes/class-pafw-simple-pay.php:402
+#: includes/class-pafw-simple-pay.php:407
 msgid "주소를 입력해주세요."
 msgstr ""
 
@@ -3730,7 +3886,7 @@ msgstr ""
 msgid "부가세"
 msgstr ""
 
-#: includes/class-pafw-token.php:94
+#: includes/class-pafw-token.php:84
 msgid "결제 가능한 토큰이 없습니다."
 msgstr ""
 
@@ -4533,26 +4689,496 @@ msgstr ""
 msgid "%1$s ending in %2$s"
 msgstr ""
 
-#: pgall-for-woocommerce.php:144
+#: pgall-for-woocommerce.php:145
 msgid "WooCommerce"
 msgstr ""
 
-#: pgall-for-woocommerce.php:275 pgall-for-woocommerce.php:324
+#: pgall-for-woocommerce.php:276 pgall-for-woocommerce.php:325
 #: templates/pafw/payment_methods.php:38
 msgid "팝업이 차단되어 있습니다. 팝업설정을 변경하신 후 다시 시도해주세요."
 msgstr ""
 
-#: pgall-for-woocommerce.php:340
+#: pgall-for-woocommerce.php:341
 msgid "결제 실패로, 결제를 다시한번 진행 해 주시기 바랍니다."
 msgstr ""
 
-#: pgall-for-woocommerce.php:342 pgall-for-woocommerce.php:345
+#: pgall-for-woocommerce.php:343 pgall-for-woocommerce.php:346
 msgid "정상적인 결제완료로 주문이 접수되었습니다."
 msgstr ""
 
-#: pgall-for-woocommerce.php:410
+#: pgall-for-woocommerce.php:411
 #. translators: %s: url of setting page
 msgid "심플페이 플러그인을 이용해주셔서 감사합니다. <a href=\"%s\">설정 페이지</a>에서 결제대행사를 활성화 한 후 이용해주세요."
+msgstr ""
+
+#: src/Subscription/Enums/SubscriptionStatus.php:116
+msgid "대기"
+msgstr ""
+
+#: src/Subscription/Enums/SubscriptionStatus.php:118
+msgid "활성"
+msgstr ""
+
+#: src/Subscription/Enums/SubscriptionStatus.php:120
+msgid "결제 실패"
+msgstr ""
+
+#: src/Subscription/Enums/SubscriptionStatus.php:122
+msgid "일시정지"
+msgstr ""
+
+#: src/Subscription/Enums/SubscriptionStatus.php:124
+msgid "해지 예정"
+msgstr ""
+
+#: src/Subscription/Enums/SubscriptionStatus.php:126
+msgid "해지"
+msgstr ""
+
+#: src/Subscription/Enums/SubscriptionStatus.php:128
+msgid "만료"
+msgstr ""
+
+#: src/Subscription/Integration/AdminPage.php:30
+#: src/Subscription/Integration/AdminPage.php:31
+msgid "구독관리"
+msgstr ""
+
+#: src/Subscription/Integration/AdminPage.php:38
+#: src/Subscription/Integration/AdminPage.php:39
+msgid "구독 대시보드"
+msgstr ""
+
+#: src/Subscription/Integration/AdminPage.php:98
+msgid "이 화면을 볼 권한이 없습니다."
+msgstr ""
+
+#: src/Subscription/Integration/AdminPage.php:103
+msgid "관리자 화면이 빌드되지 않았습니다. admin-app 폴더에서 npm install, npm run build 를 실행해 주세요."
+msgstr ""
+
+#: src/Subscription/Integration/Checkout.php:35
+msgid "구독 상품은 한 번에 하나만 구매할 수 있습니다."
+msgstr ""
+
+#: src/Subscription/Integration/Checkout.php:37
+msgid "구독 상품은 수량을 1개로만 구매할 수 있습니다."
+msgstr ""
+
+#: src/Subscription/Integration/Checkout.php:39
+msgid "구독 상품은 다른 상품과 함께 구매할 수 없습니다."
+msgstr ""
+
+#: src/Subscription/Integration/Checkout.php:41
+msgid "구독 상품에는 쿠폰을 사용할 수 없습니다."
+msgstr ""
+
+#: src/Subscription/Integration/Checkout.php:43
+msgid "구독 상품은 로그인 후 구매할 수 있습니다."
+msgstr ""
+
+#: src/Subscription/Integration/Checkout.php:45
+msgid "일시정지되었거나 처리 중인 구독이 있어 새로 구매할 수 없습니다. 고객센터에 문의해 주세요."
+msgstr ""
+
+#: src/Subscription/Integration/Checkout.php:48
+msgid "구독 상품을 구매할 수 없습니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:57
+#: src/Subscription/Integration/MyAccount.php:65
+#: src/Subscription/Integration/MyAccount.php:74
+msgid "내 구독"
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:145
+#: src/Subscription/Rest/AdminController.php:615
+msgid "요청을 처리할 수 없습니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:150
+#: src/Subscription/Integration/MyAccount.php:223
+#: templates/subscription/empty.php:6
+msgid "진행 중인 구독이 없습니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:162
+#. translators: %s: date.
+msgid "구독 해지가 예약되었습니다. %s까지 이용하실 수 있으며 이후 자동 결제되지 않습니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:168
+msgid "구독이 해지되었습니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:173
+msgid "해지 예약을 철회했습니다. 구독이 계속됩니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:178
+msgid "결제가 완료되었습니다. 구독이 정상으로 돌아왔습니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:181
+msgid "이전 결제의 결과를 확인하는 중입니다. 잠시 후 다시 확인해 주세요."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:184
+msgid "결제에 실패했습니다. 결제수단을 확인한 뒤 다시 시도해 주세요."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:191
+msgid "요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:225
+msgid "결제가 진행 중입니다. 잠시 후 다시 시도해 주세요."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:227
+msgid "해지 예정일이 지나 철회할 수 없습니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:233
+#. translators: %d: minutes.
+msgid "방금 결제를 시도했습니다. 약 %d분 뒤에 다시 시도해 주세요."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:238
+#: src/Subscription/Rest/AdminController.php:606
+msgid "현재 상태에서는 할 수 없는 요청입니다."
+msgstr ""
+
+#: src/Subscription/Integration/MyAccount.php:265
+msgid "(삭제된 상품)"
+msgstr ""
+
+#: src/Subscription/Integration/ProductGuard.php:35
+#. translators: %d: number of open subscriptions.
+msgid "이 상품으로 진행 중인 구독이 %d건 있어 삭제할 수 없습니다. 판매를 중단하려면 구독 옵션을 끄거나 비공개로 바꿔 주세요."
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:57
+msgid "구독은 단순 상품에서만 설정할 수 있습니다."
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:63
+msgid "구독 상품은 판매가가 0원보다 커야 합니다."
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:69
+msgid "구독 결제 주기가 올바르지 않습니다. 단위(주/월/년)와 간격을 확인하세요. 간격은 주 52, 월 24, 년 5까지 지정할 수 있습니다."
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:82
+#: src/Subscription/Mail/SubscriptionEmail.php:77
+#: templates/subscription/my-subscription.php:15
+msgid "구독 상품"
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:83
+msgid "이 상품을 정기결제(구독)로 판매합니다. 구독 금액은 최초 주문 총액입니다."
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:91
+msgid "결제 주기 단위"
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:93
+msgid "주"
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:94
+msgid "월"
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:95
+msgid "년"
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:104
+msgid "결제 주기 간격"
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:105
+msgid "1이면 매주/매월/매년, 2이면 2주/2개월/2년마다 결제합니다. (주 52, 월 24, 년 5까지)"
+msgstr ""
+
+#: src/Subscription/Integration/ProductMeta.php:118
+msgid ""
+"내 계정 페이지의 회원가입이 꺼져 있습니다. 구독은 회원만 구매할 수 있으므로 WooCommerce 설정 > 계정 및 개인정보에서 "
+"가입을 허용하세요."
+msgstr ""
+
+#: src/Subscription/Integration/SettingsFields.php:32
+#: src/Subscription/Integration/SettingsFields.php:37
+msgid "결제 재시도 간격은 1~30일 사이의 값을 쉼표로 구분해 최대 5개까지 입력하세요."
+msgstr ""
+
+#: src/Subscription/Integration/SettingsFields.php:47
+msgid "유예 기간은 0~30일 사이로 입력하세요."
+msgstr ""
+
+#: src/Subscription/Mail/CancelScheduledEmail.php:18
+#: src/Subscription/Mail/CancelScheduledEmail.php:21
+msgid "구독 해지가 예약되었습니다"
+msgstr ""
+
+#: src/Subscription/Mail/CancelScheduledEmail.php:27
+#: src/Subscription/Mail/PaymentFailedEmail.php:27
+#: src/Subscription/Mail/PreRenewalEmail.php:27
+#: src/Subscription/Mail/RenewalSucceededEmail.php:27
+#: src/Subscription/Mail/SubscriptionEndedEmail.php:29
+#: src/Subscription/Mail/SubscriptionStartedEmail.php:27
+#. translators: %s: product.
+msgid "구독 상품: %s"
+msgstr ""
+
+#: src/Subscription/Mail/CancelScheduledEmail.php:32
+#. translators: %s: date.
+msgid "해지 예정일: %s (그날까지 이용할 수 있고 이후 결제되지 않습니다)"
+msgstr ""
+
+#: src/Subscription/Mail/CancelScheduledEmail.php:35
+msgid "예정일 전에는 내 구독 화면에서 해지를 철회할 수 있습니다."
+msgstr ""
+
+#: src/Subscription/Mail/PaymentFailedEmail.php:18
+#: src/Subscription/Mail/PaymentFailedEmail.php:21
+msgid "구독 결제에 실패했습니다"
+msgstr ""
+
+#: src/Subscription/Mail/PaymentFailedEmail.php:30
+msgid "여러 번 결제를 시도했지만 모두 실패했습니다. 결제수단을 확인해 주세요."
+msgstr ""
+
+#: src/Subscription/Mail/PaymentFailedEmail.php:35
+#. translators: %s: date.
+msgid "%s까지 결제수단을 바꾸거나 \"지금 결제하기\"로 결제하면 구독이 유지됩니다. 그 뒤에는 구독이 만료됩니다."
+msgstr ""
+
+#: src/Subscription/Mail/PreRenewalEmail.php:18
+#: src/Subscription/Mail/PreRenewalEmail.php:21
+msgid "구독 갱신 결제 예정 안내"
+msgstr ""
+
+#: src/Subscription/Mail/PreRenewalEmail.php:32
+#. translators: %s: date.
+msgid "결제 예정일: %s"
+msgstr ""
+
+#: src/Subscription/Mail/PreRenewalEmail.php:37
+#. translators: %s: amount and period.
+msgid "결제 예정 금액: %s"
+msgstr ""
+
+#: src/Subscription/Mail/PreRenewalEmail.php:40
+msgid "결제일에 등록된 기본 결제수단으로 자동 결제됩니다. 결제수단 변경과 해지는 내 계정에서 결제 예정일 전까지 할 수 있습니다."
+msgstr ""
+
+#: src/Subscription/Mail/RenewalSucceededEmail.php:18
+#: src/Subscription/Mail/RenewalSucceededEmail.php:21
+msgid "구독 결제가 완료되었습니다"
+msgstr ""
+
+#: src/Subscription/Mail/RenewalSucceededEmail.php:33
+#. translators: 1: amount, 2: order number.
+msgid "결제 금액: %1$s (주문 #%2$s)"
+msgstr ""
+
+#: src/Subscription/Mail/RenewalSucceededEmail.php:36
+#: src/Subscription/Mail/SubscriptionStartedEmail.php:37
+#. translators: %s: date.
+msgid "다음 결제일: %s"
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionEmail.php:65
+msgid "내 구독 보기"
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionEmail.php:86
+#. translators: 1: amount, 2: period.
+msgid "%1$s / %2$s"
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionEndedEmail.php:18
+#: src/Subscription/Mail/SubscriptionEndedEmail.php:21
+msgid "구독이 종료되었습니다"
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionEndedEmail.php:32
+msgid "결제가 끝내 이루어지지 않아 구독이 만료되었습니다."
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionEndedEmail.php:32
+msgid "구독이 해지되어 더 이상 결제되지 않습니다."
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionEndedEmail.php:33
+msgid "언제든 내 구독 화면에서 다시 구독할 수 있습니다."
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionStartedEmail.php:18
+msgid "구독이 시작되었습니다"
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionStartedEmail.php:21
+msgid "구독을 시작해 주셔서 감사합니다"
+msgstr ""
+
+#: src/Subscription/Mail/SubscriptionStartedEmail.php:32
+#. translators: %s: amount and period.
+msgid "결제 금액: %s"
+msgstr ""
+
+#: src/Subscription/Models/SubscriptionPlan.php:49
+msgid "매주"
+msgstr ""
+
+#: src/Subscription/Models/SubscriptionPlan.php:50
+msgid "매월"
+msgstr ""
+
+#: src/Subscription/Models/SubscriptionPlan.php:51
+msgid "매년"
+msgstr ""
+
+#: src/Subscription/Models/SubscriptionPlan.php:59
+#. translators: %d: number of weeks.
+msgid "%d주마다"
+msgstr ""
+
+#: src/Subscription/Models/SubscriptionPlan.php:64
+#. translators: %d: number of months.
+msgid "%d개월마다"
+msgstr ""
+
+#: src/Subscription/Models/SubscriptionPlan.php:68
+#. translators: %d: number of years.
+msgid "%d년마다"
+msgstr ""
+
+#: src/Subscription/Rest/AdminController.php:600
+msgid "요청을 처리하지 못했습니다."
+msgstr ""
+
+#: src/Subscription/Rest/AdminController.php:605
+msgid "대상을 찾을 수 없습니다."
+msgstr ""
+
+#: src/Subscription/Rest/AdminController.php:607
+msgid "다른 처리가 진행 중입니다. 잠시 후 다시 시도해 주세요."
+msgstr ""
+
+#: src/Subscription/Rest/AdminController.php:608
+msgid "잠시 후 다시 시도해 주세요."
+msgstr ""
+
+#: src/Subscription/Rest/AdminController.php:609
+msgid "처리할 수 있는 시간이 지났습니다."
+msgstr ""
+
+#: src/Subscription/Rest/AdminController.php:610
+msgid "입력값을 확인해 주세요."
+msgstr ""
+
+#: src/Subscription/Rest/AdminController.php:611
+msgid "미리보기 이후 금액이 바뀌었습니다. 다시 확인해 주세요."
+msgstr ""
+
+#: src/Subscription/Rest/AdminController.php:612
+msgid "결제 요청이 실패했습니다."
+msgstr ""
+
+#: src/Subscription/Services/AdminSettler.php:74
+msgid "입력한 금액이 구독 금액과 다릅니다. 주문에는 입력한 금액이 기록됩니다."
+msgstr ""
+
+#: src/Subscription/Services/AdminSettler.php:100
+#. translators: 1: method, 2: admin id, 3: memo.
+msgid "관리자 갱신완료처리 (%1$s, 관리자 #%2$d): %3$s"
+msgstr ""
+
+#: src/Subscription/Services/AdminSettler.php:125
+msgid "수동 처리(무통장 입금)"
+msgstr ""
+
+#: src/Subscription/Services/AdminSettler.php:127
+msgid "수동 처리(현금)"
+msgstr ""
+
+#: src/Subscription/Services/AdminSettler.php:130
+msgid "수동 처리(기타)"
+msgstr ""
+
+#: src/Subscription/Services/RenewalEngine.php:88
+msgid "결제 게이트웨이가 갱신 결제를 지원하지 않습니다."
+msgstr ""
+
+#: src/Subscription/Services/RenewalEngine.php:101
+msgid "결제 게이트웨이가 결제 결과를 돌려주지 않았습니다."
+msgstr ""
+
+#: src/Subscription/Services/RenewalEngine.php:111
+msgid "등록된 결제수단(기본 카드)이 없습니다."
+msgstr ""
+
+#: src/Subscription/Services/RenewalEngine.php:115
+msgid "등록된 카드의 유효기간이 지났습니다."
+msgstr ""
+
+#: src/Subscription/Services/RenewalResultHandler.php:53
+#. translators: 1: subscription id, 2: status.
+msgid "구독 #%1$d이 %2$s 상태라 이 갱신 결과를 구독에 반영하지 않았습니다. 확인이 필요합니다."
+msgstr ""
+
+#: src/Subscription/Services/RenewalResultHandler.php:108
+#. translators: %d: subscription id.
+msgid "구독 #%d 갱신 결제가 완료되었습니다."
+msgstr ""
+
+#: src/Subscription/Services/RenewalResultHandler.php:142
+#. translators: 1: subscription id, 2: attempt number.
+msgid "구독 #%1$d 갱신 결제가 실패했습니다 (%2$d번째 실패)."
+msgstr ""
+
+#: src/Subscription/Services/StaleRenewalCleaner.php:39
+msgid "결제 결과를 받지 못한 채 시간이 지나 실패로 처리했습니다."
+msgstr ""
+
+#: src/Subscription/Services/StatsService.php:160
+msgid "기타"
+msgstr ""
+
+#: src/Subscription/Services/SubscriptionCreator.php:168
+#. translators: 1: subscription id, 2: status.
+msgid "구독 #%1$d이 %2$s 상태라 구독을 변경하지 않았습니다. 확인이 필요합니다."
+msgstr ""
+
+#: src/Subscription/Services/SubscriptionCreator.php:236
+#. translators: %d: subscription id.
+msgid "구독 #%d이 시작되었습니다."
+msgstr ""
+
+#: src/Subscription/Services/SubscriptionCreator.php:245
+#. translators: %d: subscription id.
+msgid "구독 #%d에 이 주문이 반영되었습니다."
+msgstr ""
+
+#: src/requirements.php:58
+msgid "심플페이 구독 기능은 PHP 8.0 이상에서만 사용할 수 있어 비활성화되었습니다. 결제 기능에는 영향이 없습니다."
+msgstr ""
+
+#: src/requirements.php:60
+msgid "심플페이 구독 기능은 WooCommerce 10.0 이상에서만 사용할 수 있어 비활성화되었습니다. 결제 기능에는 영향이 없습니다."
+msgstr ""
+
+#: src/requirements.php:62
+msgid "WooCommerce Subscriptions가 활성화되어 있어 심플페이 구독 기능이 비활성화되었습니다."
+msgstr ""
+
+#: src/requirements.php:64
+msgid "심플페이 구독 기능은 멀티사이트를 지원하지 않아 비활성화되었습니다. 결제 기능에는 영향이 없습니다."
 msgstr ""
 
 #: templates/checkout/form-change-payment-method-pafw.php:81
@@ -4623,6 +5249,7 @@ msgid "결제일시"
 msgstr ""
 
 #: templates/myaccount/change-payment-method.php:22
+#: templates/subscription/my-subscription.php:103
 msgid "결제수단 변경"
 msgstr ""
 
@@ -4937,6 +5564,110 @@ msgstr ""
 msgid "할부 개월"
 msgstr ""
 
+#: templates/subscription/confirm-cancel.php:11
+msgid "구독을 해지하시겠습니까?"
+msgstr ""
+
+#: templates/subscription/confirm-cancel.php:15
+msgid "해지하면 구독이 바로 종료되고 더 이상 결제되지 않습니다."
+msgstr ""
+
+#: templates/subscription/confirm-cancel.php:19
+#. translators: %s: date.
+msgid "%s까지는 계속 이용할 수 있고, 이후 자동 결제되지 않습니다. 그 전에는 해지를 철회할 수 있습니다."
+msgstr ""
+
+#: templates/subscription/confirm-cancel.php:28
+msgid "해지하기"
+msgstr ""
+
+#: templates/subscription/confirm-cancel.php:29
+msgid "돌아가기"
+msgstr ""
+
+#: templates/subscription/empty.php:7
+msgid "상품 보러 가기"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:23
+msgid "결제 금액"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:28
+msgid "다음 결제일"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:38
+msgid "등록된 결제수단이 없습니다."
+msgstr ""
+
+#: templates/subscription/my-subscription.php:47
+msgid "결제에 실패했습니다. 결제수단을 확인해 주세요."
+msgstr ""
+
+#: templates/subscription/my-subscription.php:52
+#. translators: %s: date.
+msgid "다음 자동 재시도: %s"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:60
+#. translators: %s: date.
+msgid "자동 재시도가 모두 끝났습니다. %s까지 결제하지 않으면 구독이 만료됩니다."
+msgstr ""
+
+#: templates/subscription/my-subscription.php:66
+msgid "카드를 바꾸는 경우 새 카드를 기본 결제수단으로 지정해 주세요."
+msgstr ""
+
+#: templates/subscription/my-subscription.php:74
+#. translators: %s: date.
+msgid "%s에 구독이 해지됩니다. 그 전에는 해지를 철회할 수 있습니다."
+msgstr ""
+
+#: templates/subscription/my-subscription.php:80
+msgid "구독이 일시정지되었습니다. 정지 중에는 결제되지 않습니다."
+msgstr ""
+
+#: templates/subscription/my-subscription.php:82
+msgid "결제를 확인하고 있습니다."
+msgstr ""
+
+#: templates/subscription/my-subscription.php:84
+msgid "구독이 종료되었습니다."
+msgstr ""
+
+#: templates/subscription/my-subscription.php:92
+msgid "지금 결제하기"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:99
+msgid "해지 철회"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:106
+msgid "구독 해지"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:109
+msgid "다시 구독하기"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:114
+msgid "최근 주문"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:118
+msgid "주문"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:119
+msgid "날짜"
+msgstr ""
+
+#: templates/subscription/my-subscription.php:121
+msgid "합계"
+msgstr ""
+
 #: includes/admin/meta-boxes/views/html-order-exchange-return.php:25
 #: includes/admin/meta-boxes/views/html-order-exchange-return.php:27
 msgctxt "Ex: Refund - $date >by< $username"
@@ -4948,37 +5679,37 @@ msgctxt "Order date parsed by DateTime::format"
 msgid "M d, Y @ h:i A"
 msgstr ""
 
-#: includes/class-pafw-post-types.php:37 pgall-for-woocommerce.php:355
+#: includes/class-pafw-post-types.php:37 pgall-for-woocommerce.php:356
 msgctxt "Order status"
 msgid "배송중"
 msgstr ""
 
-#: includes/class-pafw-post-types.php:46 pgall-for-woocommerce.php:356
+#: includes/class-pafw-post-types.php:46 pgall-for-woocommerce.php:357
 msgctxt "Order status"
 msgid "배송완료"
 msgstr ""
 
-#: includes/class-pafw-post-types.php:55 pgall-for-woocommerce.php:357
+#: includes/class-pafw-post-types.php:55 pgall-for-woocommerce.php:358
 msgctxt "Order status"
 msgid "주문취소요청"
 msgstr ""
 
-#: includes/class-pafw-post-types.php:64 pgall-for-woocommerce.php:362
+#: includes/class-pafw-post-types.php:64 pgall-for-woocommerce.php:363
 msgctxt "Order status"
 msgid "교환신청"
 msgstr ""
 
-#: includes/class-pafw-post-types.php:73 pgall-for-woocommerce.php:369
+#: includes/class-pafw-post-types.php:73 pgall-for-woocommerce.php:370
 msgctxt "Order status"
 msgid "반품신청"
 msgstr ""
 
-#: includes/class-pafw-post-types.php:82 pgall-for-woocommerce.php:363
+#: includes/class-pafw-post-types.php:82 pgall-for-woocommerce.php:364
 msgctxt "Order status"
 msgid "교환접수"
 msgstr ""
 
-#: includes/class-pafw-post-types.php:91 pgall-for-woocommerce.php:370
+#: includes/class-pafw-post-types.php:91 pgall-for-woocommerce.php:371
 msgctxt "Order status"
 msgid "반품접수"
 msgstr ""

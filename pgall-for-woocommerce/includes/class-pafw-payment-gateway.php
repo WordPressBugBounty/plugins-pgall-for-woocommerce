@@ -785,12 +785,16 @@ if ( class_exists( 'WC_Payment_Gateway' ) ) {
 				);
 
 				if ( 'yes' == pafw_get( $gateway->settings, 'enable_quota', 'no' ) ) {
-					$subscriptions = wcs_get_subscriptions_for_order( $order, array( 'order_type' => array( 'renewal' ) ) );
-					$subscription  = reset( $subscriptions );
+					if ( function_exists( 'wcs_get_subscriptions_for_order' ) ) {
+						$subscriptions = wcs_get_subscriptions_for_order( $order, array( 'order_type' => array( 'renewal' ) ) );
+						$subscription  = reset( $subscriptions );
 
-					$card_quota = intval( $subscription->get_meta( 'pafw_card_quota_for_renewal' ) );
-					if ( $card_quota > 0 ) {
-						$args[ 'card_quota' ] = sprintf( "%02d", $card_quota );
+						if ( $subscription ) {
+							$card_quota = intval( $subscription->get_meta( 'pafw_card_quota_for_renewal' ) );
+							if ( $card_quota > 0 ) {
+								$args[ 'card_quota' ] = sprintf( "%02d", $card_quota );
+							}
+						}
 					}
 				}
 

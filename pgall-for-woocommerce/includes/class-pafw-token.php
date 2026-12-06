@@ -48,8 +48,6 @@ if ( ! class_exists( 'PAFW_Token' ) ) {
 		}
 		public static function get_token_for_order( $order, $use_default_token = true ) {
 			$token = null;
-			$logger = new WC_Logger();
-			$logger->add( "cdm-debug", "111" ) ;
 
 			self::maybe_migrate_payment_token_for_user( $order->get_customer_id() );
 			if ( function_exists( 'wcs_is_subscription' ) && ! wcs_is_subscription( $order ) ) {
@@ -76,14 +74,6 @@ if ( ! class_exists( 'PAFW_Token' ) ) {
 						break;
 					}
 				}
-			}
-
-			$logger = new WC_Logger();
-
-			if( $token ) {
-				$logger->add( "cdm-debug", sprintf( "exists : %d, %s", $token->get_id(), $token->get_display_name() ) );
-			}else{
-				$logger->add( "cdm-debug", sprintf( "not exists : %d", $order->get_id() ) ) ;
 			}
 
 			if ( $use_default_token && empty( $token ) ) {
@@ -209,44 +199,46 @@ if ( ! class_exists( 'PAFW_Token' ) ) {
 						delete_user_meta( $user_id, $gateway->get_subscription_meta_key( 'pafw_version' ) );
 					}
 				}
-				$subscriptions = array_filter( wcs_get_users_subscriptions( $user_id ), function ( $subscription ) {
-					return $subscription->has_status( array( 'active', 'on-hold' ) );
-				} );
+				if ( function_exists( 'wcs_get_users_subscriptions' ) ) {
+					$subscriptions = array_filter( wcs_get_users_subscriptions( $user_id ), function ( $subscription ) {
+						return $subscription->has_status( array( 'active', 'on-hold' ) );
+					} );
 
-				$subscriptions = array_filter( $subscriptions );
+					$subscriptions = array_filter( $subscriptions );
 
-				if ( ! empty( $subscriptions ) ) {
-					foreach ( $subscriptions as $subscription ) {
-						$gateway = pafw_get_payment_gateway_from_order( $subscription );
+					if ( ! empty( $subscriptions ) ) {
+						foreach ( $subscriptions as $subscription ) {
+							$gateway = pafw_get_payment_gateway_from_order( $subscription );
 
-						if ( $gateway && $gateway->supports( 'pafw' ) && $gateway->supports( 'add_payment_method' ) ) {
-							$bill_key         = $subscription->get_meta( $gateway->get_subscription_meta_key( 'bill_key' ) );
-							$default_bill_key = pafw_get( $bill_keys, $gateway->id );
+							if ( $gateway && $gateway->supports( 'pafw' ) && $gateway->supports( 'add_payment_method' ) ) {
+								$bill_key         = $subscription->get_meta( $gateway->get_subscription_meta_key( 'bill_key' ) );
+								$default_bill_key = pafw_get( $bill_keys, $gateway->id );
 
-							if ( ! empty( $bill_key ) ) {
-								if ( ! isset( $tokens[ $bill_key ] ) ) {
-									$tokens[ $bill_key ] = array(
-										'gateway'       => $gateway,
-										'info'          => array(),
-										'subscriptions' => array(
-											$subscription
-										)
-									);
+								if ( ! empty( $bill_key ) ) {
+									if ( ! isset( $tokens[ $bill_key ] ) ) {
+										$tokens[ $bill_key ] = array(
+											'gateway'       => $gateway,
+											'info'          => array(),
+											'subscriptions' => array(
+												$subscription
+											)
+										);
 
-									$tokens[ $bill_key ][ 'info' ] = array(
-										'bill_key'            => $bill_key,
-										'auth_date'           => $subscription->get_meta( $gateway->get_subscription_meta_key( 'auth_date' ) ),
-										'card_code'           => $subscription->get_meta( $gateway->get_subscription_meta_key( 'card_code' ) ),
-										'card_name'           => $subscription->get_meta( $gateway->get_subscription_meta_key( 'card_name' ) ),
-										'card_num'            => $subscription->get_meta( $gateway->get_subscription_meta_key( 'card_num' ) ),
-										'payment_method_type' => $subscription->get_meta( $gateway->get_subscription_meta_key( 'payment_method_type' ) ),
-										'register_date'       => $subscription->get_meta( $gateway->get_subscription_meta_key( 'register_date' ) )
-									);
-								} else {
-									$tokens[ $bill_key ][ 'subscriptions' ][] = $subscription;
+										$tokens[ $bill_key ][ 'info' ] = array(
+											'bill_key'            => $bill_key,
+											'auth_date'           => $subscription->get_meta( $gateway->get_subscription_meta_key( 'auth_date' ) ),
+											'card_code'           => $subscription->get_meta( $gateway->get_subscription_meta_key( 'card_code' ) ),
+											'card_name'           => $subscription->get_meta( $gateway->get_subscription_meta_key( 'card_name' ) ),
+											'card_num'            => $subscription->get_meta( $gateway->get_subscription_meta_key( 'card_num' ) ),
+											'payment_method_type' => $subscription->get_meta( $gateway->get_subscription_meta_key( 'payment_method_type' ) ),
+											'register_date'       => $subscription->get_meta( $gateway->get_subscription_meta_key( 'register_date' ) )
+										);
+									} else {
+										$tokens[ $bill_key ][ 'subscriptions' ][] = $subscription;
+									}
+								} elseif ( ! empty( $default_bill_key ) && isset( $tokens[ $default_bill_key ] ) ) {
+									$tokens[ $default_bill_key ][ 'subscriptions' ][] = $subscription;
 								}
-							} elseif ( ! empty( $default_bill_key ) && isset( $tokens[ $default_bill_key ] ) ) {
-								$tokens[ $default_bill_key ][ 'subscriptions' ][] = $subscription;
 							}
 						}
 					}

@@ -65,7 +65,7 @@ if ( ! class_exists( 'PAFW_Gateway' ) ) {
 				}
 			}
 		}
-		static function redirect( $order, $gateway, $message = '', $success = true ) {
+		static function redirect( $order, $gateway, $message = '', $success = true, $force_order_received = false ) {
 			header( "Content-Security-Policy: frame-ancestors 'self' " . $gateway->gateway_domain() );
 
 			$redirect_url = home_url();
@@ -74,7 +74,7 @@ if ( ! class_exists( 'PAFW_Gateway' ) ) {
 				$redirect_url = $order->get_view_order_url();
 			} elseif ( is_a( $order, 'WC_Order' ) ) {
 				if ( $order ) {
-					if ( in_array( $order->get_status(), array( 'pending', 'failed' ) ) ) {
+					if ( ! $force_order_received && in_array( $order->get_status(), array( 'pending', 'failed' ) ) ) {
 						$gateway->add_log( "Redirect : Checkout" );
 						$redirect_url = wc_get_checkout_url();
 					} else {
@@ -162,6 +162,7 @@ if ( ! class_exists( 'PAFW_Gateway' ) ) {
 		}
 		static function register_order( $order, $gateway, $action = 'register_order' ) {
 			try {
+				PAFW_Simple_Pay::validate_order_amount( $order );
 				pafw_set_browser_information( $order );
 
 				$gateway->has_enough_stock( $order );
@@ -228,6 +229,7 @@ if ( ! class_exists( 'PAFW_Gateway' ) ) {
 			}
 		}
 		static function process_approval( $gateway, $order, $action = 'approval' ) {
+			PAFW_Simple_Pay::validate_order_amount( $order );
 			if ( $order && 'on-hold' != $order->get_status() ) {
 				$gateway->has_enough_stock( $order );
 			}
@@ -264,6 +266,13 @@ if ( ! class_exists( 'PAFW_Gateway' ) ) {
 				PAFW_Gateway::redirect( $order, $gateway );
 
 			} catch ( Exception $e ) {
+				// Exception codes are integers, so gateway code "0400" becomes 400.
+				if ( 400 === $e->getCode() ) {
+					$order->add_order_note( __( '이미 처리된 결제입니다.', 'pgall-for-woocommerce' ) );
+					PAFW_Gateway::redirect( $order, $gateway, '', true, true );
+					return;
+				}
+
 				$gateway->handle_exception( $e, $order );
 			}
 		}

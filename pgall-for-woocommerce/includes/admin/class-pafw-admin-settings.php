@@ -63,9 +63,14 @@ if ( ! class_exists( 'PAFW_Admin_Settings' ) ) :
 			if ( ! empty( PAFW()->get_enabled_payment_gateways() ) ) {
 				$elements = array_merge( $elements, array(
 					self::get_cash_receipt_setting(),
-					self::get_exchange_return_setting(),
-					self::get_advanced_setting()
+					self::get_exchange_return_setting()
 				) );
+
+				if ( class_exists( '\CodeMShop\PAFW\Subscription\Integration\SettingsFields' ) ) {
+					$elements[] = self::get_simple_subscription_setting();
+				}
+
+				$elements[] = self::get_advanced_setting();
 
 				if ( class_exists( 'WC_Subscription' ) ) {
 					$elements[] = self::get_subscription_setting();
@@ -422,6 +427,164 @@ if ( ! class_exists( 'PAFW_Admin_Settings' ) ) :
 						)
 					),
 					self::get_renewal_failed_notification_settings()
+				)
+			);
+		}
+		static function get_simple_subscription_setting() {
+			return array(
+				'type'     => 'Page',
+				'class'    => '',
+				'title'    => __( '구독', 'pgall-for-woocommerce' ),
+				'elements' => array(
+					self::get_subscription_switch_settings(),
+					self::get_subscription_renewal_settings(),
+					self::get_pre_renewal_notice_settings(),
+					self::get_subscription_data_settings()
+				)
+			);
+		}
+		static function get_subscription_switch_settings() {
+			return array(
+				'type'     => 'Section',
+				'title'    => __( '구독 기능', 'pgall-for-woocommerce' ),
+				'elements' => array(
+					array(
+						'id'        => 'pafw_sub_enabled',
+						'className' => 'fluid',
+						'title'     => __( '구독 기능 사용', 'pgall-for-woocommerce' ),
+						'default'   => 'no',
+						'type'      => 'Toggle',
+						'desc'      => __( '<div class="desc2">구독 상품 판매와 자동 갱신 결제, 구독관리와 구독 대시보드 메뉴를 사용합니다. 끄면 구독 기능이 로드되지 않고 예약된 구독 작업(갱신 예약, 사전알림, 통계)이 모두 삭제됩니다. 다시 켜면 갱신 예약은 자동으로 다시 만들어집니다.</div>', 'pgall-for-woocommerce' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings
+					),
+				)
+			);
+		}
+		static function get_subscription_renewal_settings() {
+			return array(
+				'type'     => 'Section',
+				'showIf'   => array( 'pafw_sub_enabled' => 'yes' ),
+				'title'    => __( '갱신결제', 'pgall-for-woocommerce' ),
+				'elements' => array(
+					array(
+						'id'        => 'pafw-sub-retry-schedule',
+						'className' => 'fluid',
+						'title'     => __( '결제 실패 후 재시도 간격(일)', 'pgall-for-woocommerce' ),
+						'default'   => '1, 3, 5',
+						'type'      => 'Text',
+						'desc2'     => __( '<div class="desc2">쉼표로 구분하며 최대 5개입니다. 예: 1, 3, 5 → 실패 1일, 3일, 5일 뒤에 다시 시도합니다.</div>', 'pgall-for-woocommerce' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings
+					),
+					array(
+						'id'        => 'pafw-sub-grace-days',
+						'title'     => __( '유예 기간', 'pgall-for-woocommerce' ),
+						'className' => '',
+						'type'      => 'LabeledInput',
+						'inputType' => 'number',
+						'default'   => '3',
+						'label'     => __( '일', 'pgall-for-woocommerce' ),
+						'desc2'     => __( '<div class="desc2">재시도가 모두 실패한 뒤 이 기간이 지나면 구독이 만료됩니다. (0~30일)</div>', 'pgall-for-woocommerce' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings
+					),
+					array(
+						'id'        => 'pafw_sub_renewal_anchor',
+						'title'     => __( '재시도로 성공했을 때 다음 결제일', 'pgall-for-woocommerce' ),
+						'className' => '',
+						'type'      => 'Select',
+						'default'   => 'keep',
+						'options'   => array(
+							'keep'  => __( '원래 결제일 유지 (권장)', 'pgall-for-woocommerce' ),
+							'shift' => __( '성공한 날부터 새로 시작', 'pgall-for-woocommerce' ),
+						),
+					),
+				)
+			);
+		}
+		static function get_subscription_data_settings() {
+			return array(
+				'type'     => 'Section',
+				'showIf'   => array( 'pafw_sub_enabled' => 'yes' ),
+				'title'    => __( '데이터 삭제', 'pgall-for-woocommerce' ),
+				'elements' => array(
+					array(
+						'id'        => 'pafw_sub_delete_data',
+						'className' => 'fluid',
+						'title'     => __( '삭제 시 구독 데이터 제거', 'pgall-for-woocommerce' ),
+						'default'   => 'no',
+						'type'      => 'Toggle',
+						'desc'      => __( '<div class="desc2">플러그인을 삭제할 때 구독, 변경 이력, 통계 테이블과 구독 설정도 함께 삭제합니다. 기본은 꺼짐(보존)이며, 켜 두고 삭제하면 복구할 수 없습니다. 주문과 고객 계정은 지워지지 않습니다.</div>', 'pgall-for-woocommerce' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings
+					),
+				)
+			);
+		}
+		static function get_pre_renewal_notice_settings() {
+			if ( ! class_exists( 'MSSMS_Manager' ) ) {
+				return array(
+					'type'           => 'Section',
+					'showIf'         => array( 'pafw_sub_enabled' => 'yes' ),
+					'title'          => __( '갱신결제 사전알림', 'pgall-for-woocommerce' ),
+					'hideSaveButton' => true,
+					'elements'       => array(
+						array(
+							'id'      => 'pafw-subscription-pre-renewal-notice-guide',
+							'type'    => 'Label',
+							'default' => __( '갱신결제 사전알림(문자/알림톡) 기능을 이용하시려면 <a href="https://www.codemshop.com/shop/sms_out/" target="_blank">엠샵 문자 알림톡 플러그인</a>이 필요합니다.', 'pgall-for-woocommerce' ) // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings
+						)
+					)
+				);
+			}
+
+			return array(
+				'type'     => 'Section',
+				'showIf'   => array( 'pafw_sub_enabled' => 'yes' ),
+				'title'    => __( '갱신결제 사전알림', 'pgall-for-woocommerce' ),
+				'elements' => array(
+					array(
+						'id'        => 'pafw-subscription-use-pre-renewal-notice',
+						'className' => 'fluid',
+						'title'     => __( '갱신결제 사전알림 사용', 'pgall-for-woocommerce' ),
+						'default'   => 'no',
+						'type'      => 'Toggle',
+						'desc'      => __( '<div class="desc2">다음 갱신결제일 전에 구독 고객에게 문자 또는 알림톡으로 안내합니다. 켜면 활성 구독 전체에 예약되고 실제로 발송됩니다.</div>', 'pgall-for-woocommerce' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings
+					),
+					array(
+						'id'        => 'pafw-subscription-pre-renewal-day',
+						'showIf'    => array( 'pafw-subscription-use-pre-renewal-notice' => 'yes' ),
+						'title'     => __( '발송 시점', 'pgall-for-woocommerce' ),
+						'className' => '',
+						'type'      => 'LabeledInput',
+						'inputType' => 'number',
+						'default'   => '3',
+						'leftLabel' => __( '결제일', 'pgall-for-woocommerce' ),
+						'label'     => __( '일 전', 'pgall-for-woocommerce' ),
+						'desc2'     => __( '<div class="desc2">다음 갱신결제일 며칠 전에 알림을 발송할지 지정합니다. 문자 플러그인의 발송금지 시간에 걸리면 예약발송으로 처리됩니다.</div>', 'pgall-for-woocommerce' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings
+					),
+					array(
+						'id'        => 'pafw-subscription-pre-renewal-method',
+						'showIf'    => array( 'pafw-subscription-use-pre-renewal-notice' => 'yes' ),
+						'title'     => __( '발송 수단', 'pgall-for-woocommerce' ),
+						'className' => '',
+						'type'      => 'Select',
+						'default'   => 'alimtalk',
+						'options'   => array(
+							'sms'      => __( '문자 (LMS)', 'pgall-for-woocommerce' ),
+							'alimtalk' => __( '알림톡', 'pgall-for-woocommerce' ),
+						),
+					),
+					array(
+						'id'        => 'pafw-subscription-pre-renewal-sms-template',
+						'showIf'    => array( array( 'pafw-subscription-use-pre-renewal-notice' => 'yes' ), array( 'pafw-subscription-pre-renewal-method' => 'sms' ) ),
+						'title'     => __( '문자(LMS) 템플릿', 'pgall-for-woocommerce' ),
+						'className' => 'center aligned fluid',
+						'type'      => 'TextArea',
+						'rows'      => 6,
+					),
+					array(
+						'id'          => 'pafw-subscription-pre-renewal-alimtalk-template',
+						'showIf'      => array( array( 'pafw-subscription-use-pre-renewal-notice' => 'yes' ), array( 'pafw-subscription-pre-renewal-method' => 'alimtalk' ) ),
+						'title'       => __( '알림톡 템플릿', 'pgall-for-woocommerce' ),
+						'placeholder' => __( '템플릿을 선택해주세요.', 'pgall-for-woocommerce' ),
+						'className'   => 'fluid',
+						'type'        => 'Select',
+						'options'     => MSSMS_Manager::get_alimtalk_templates(),
+					),
 				)
 			);
 		}
