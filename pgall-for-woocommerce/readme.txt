@@ -5,7 +5,7 @@ Tags: 우커머스결제, 워드프레스결제, 정기결제, 간편결제, 네
 Requires at least: 4.6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.7.3
+Stable tag: 5.7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -156,6 +156,9 @@ KCP는 가상계좌 입금통보의 위변조 검증을 위해 웹훅 검증키 
 == Upgrade Notice ==
 
 == Changelog ==
+
+= 5.7.4 =
+[보안] 교환/반품 신청 처리의 입력값 검증과 신청 권한 확인 강화
 
 = 5.7.3 =
 [심플페이 숏코드 결제] 결제 설정에 서버 서명 검증을 적용하여 고정 금액 및 결제 정보의 무결성 검증 강화

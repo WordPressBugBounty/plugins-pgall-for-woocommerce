@@ -160,9 +160,21 @@ if ( ! class_exists( 'PAFW_Exchange_Return_Manager' ) ) {
 				throw new Exception( __( 'Invalid order ID.', 'pgall-for-woocommerce' ) );
 			}
 
-			if ( $order->get_customer_id() != get_current_user_id() ) {
+			if ( (int) $order->get_customer_id() !== get_current_user_id() ) {
 				// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 				throw new Exception( __( 'Invalid Request', 'pgall-for-woocommerce' ) );
+			}
+			if ( 0 === (int) $order->get_customer_id() ) {
+				$order_key = isset( $args['order_key'] ) && is_scalar( $args['order_key'] ) ? wc_clean( wp_unslash( (string) $args['order_key'] ) ) : '';
+
+				if ( '' === $order_key || '' === (string) $order->get_order_key() || ! hash_equals( (string) $order->get_order_key(), $order_key ) ) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+					throw new Exception( __( 'Invalid Request', 'pgall-for-woocommerce' ) );
+				}
+			}
+			if ( empty( $args['exchange_return_id'] ) && ( ! self::support_exchange_return() || ! self::can_exchange_return( $order ) ) ) {
+				// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+				throw new Exception( __( '교환 또는 반품을 신청할 수 없는 주문입니다.', 'pgall-for-woocommerce' ) );
 			}
 
 			if ( empty( $args[ 'exchange_return_id' ] ) ) {
@@ -229,7 +241,12 @@ if ( ! class_exists( 'PAFW_Exchange_Return_Manager' ) ) {
 
 			$exchange_return_order->save();
 			if ( ! empty( $args[ 'refund_bank_account' ] ) ) {
-				$order->add_order_note( sprintf( '[환불계좌정보]<br>교환/반품 번호 : #%d<br>%s', $exchange_return_order->get_id(), $args[ 'refund_bank_account' ] ) );
+				// 주문 메모는 HTML 로 출력되므로 저장 전에 태그를 제거하고 이스케이프한다.
+				$refund_bank_account = is_scalar( $args['refund_bank_account'] ) ? sanitize_text_field( wp_unslash( (string) $args['refund_bank_account'] ) ) : '';
+
+				if ( '' !== $refund_bank_account ) {
+					$order->add_order_note( sprintf( '[환불계좌정보]<br>교환/반품 번호 : #%d<br>%s', $exchange_return_order->get_id(), esc_html( $refund_bank_account ) ) );
+				}
 			}
 
 			do_action( 'pafw_exchange_return_created', $exchange_return_order->get_id(), $args );
